@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reaction Time Game</title>
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#222;
+    color:white;
+}
+
+#gameBox{
+    width:400px;
+    height:200px;
+    margin:50px auto;
+    background:red;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    cursor:pointer;
+}
+button{
+    padding:10px 20px;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Reaction Time Game</h1>
+<p>Click when the box turns GREEN!</p>
+
+<button onclick="startGame()">Start</button>
+
+<div id="gameBox">Wait...</div>
+
+<p id="result"></p>
+
+<script>
+
+let startTime;
+let ready = false;
+
+function startGame(){
+
+    document.getElementById("result").innerText="";
+    let delay = Math.random()*3000 + 2000;
+
+    document.getElementById("gameBox").style.background="red";
+    document.getElementById("gameBox").innerText="Wait...";
+
+    setTimeout(()=>{
+        document.getElementById("gameBox").style.background="green";
+        document.getElementById("gameBox").innerText="CLICK!";
+        startTime = new Date().getTime();
+        ready = true;
+    }, delay);
+}
+
+document.getElementById("gameBox").onclick = function(){
+
+    if(!ready){
+        document.getElementById("result").innerText="Too early!";
+        return;
+    }
+
+    let endTime = new Date().getTime();
+    let reaction = endTime - startTime;
+
+    document.getElementById("result").innerText =
+    "Your reaction time: " + reaction + " ms";
+
+    ready = false;
+}
+
+</script>
+
+</body>
+</html>
